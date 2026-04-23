@@ -1,0 +1,20 @@
+/* app.overlay */
+
+&pinctrl {
+    pdm0_default: pdm0_default {
+        group1 {
+            /* Map the Thingy:53 VM3011 microphone pins */
+            psels = <NRF_PSEL(PDM_CLK, 1, 9)>,
+                    <NRF_PSEL(PDM_DIN, 0, 27)>;
+        };
+    };
+};
+
+&pdm0 {
+    status = "okay";
+    pinctrl-0 = <&pdm0_default>;
+    pinctrl-names = "default";
+    
+    /* Force a high-accuracy clock for the audio sampling */
+    clock-source = "PCLK32M_HFXO";
+};

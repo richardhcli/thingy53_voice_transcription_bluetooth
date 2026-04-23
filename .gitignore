@@ -1,0 +1,9 @@
+#python receiver:
+.venv
+
+# editors
+*.swp
+*~
+
+# build
+/build*/
